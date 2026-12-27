@@ -1,0 +1,9 @@
+# 本地敏感资产（真实密钥/JWS/预编译模板），不提交公开仓库
+app/assets/fake_play.apk
+app/assets/payload.default.json
+fakeplay_src/src/com/android/vending/Payload.java
+build/
+*.keystore
+*.jks
+*.png
+*.xml.bak
