@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="白银之城 · 免 Play 一键启动器"
+            android:textColor="@color/accent"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="官方原包不变签名 · 本地替代 Play 授权服务"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="10dp"
+            android:background="@drawable/card"
+            android:textColor="@color/text"
+            android:textSize="12sp"
+            android:lineSpacingExtra="3dp"
+            android:text="检测中..." />
+
+        <!-- Card 1: APK -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:padding="14dp"
+            android:background="@drawable/card"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="① 选择官方游戏 APK"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="支持 .apk / .apks / .xapk / .zip 整包自动解包，或 splits 目录/多文件；必须是官方原签名包"
+                android:textColor="@color/muted"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPickFiles"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text"
+                    android:textSize="13sp"
+                    android:text="选择 APK 文件" />
+
+                <Button
+                    android:id="@+id/btnPickDir"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text"
+                    android:textSize="13sp"
+                    android:text="选择 APK 目录" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvApkList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/muted"
+                android:textSize="12sp"
+                android:text="尚未选择（支持 .apk / .apks / .xapk / .zip 整包；留空则复用已装游戏）" />
+        </LinearLayout>
+
+        <!-- Card 2: Payload -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:padding="14dp"
+            android:background="@drawable/card"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="② 授权凭据 payload"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPayloadStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/accent"
+                android:textSize="12sp"
+                android:text="内置默认 payload" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPickPayload"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text"
+                    android:textSize="13sp"
+                    android:text="导入 payload.json" />
+
+                <Button
+                    android:id="@+id/btnResetPayload"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text"
+                    android:textSize="13sp"
+                    android:text="使用内置默认" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnManual"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_secondary"
+                android:textColor="@color/muted"
+                android:textSize="12sp"
+                android:text="手动粘贴 KEY_B64 / JWS" />
+
+            <LinearLayout
+                android:id="@+id/manualBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="KEY_B64（32 字节 Base64）"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp" />
+
+                <EditText
+                    android:id="@+id/etKey"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#10151D"
+                    android:inputType="text"
+                    android:padding="8dp"
+                    android:textColor="@color/text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="许可 JWS"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp" />
+
+                <EditText
+                    android:id="@+id/etJws"
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:background="#10151D"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine"
+                    android:padding="8dp"
+                    android:textColor="@color/text"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnApplyManual"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/btn_primary"
+                    android:textColor="#0B1513"
+                    android:textSize="13sp"
+                    android:text="应用手动凭据" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Card 3: Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:padding="14dp"
+            android:background="@drawable/card"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="③ 一键部署"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnMode"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text"
+                    android:textSize="12sp"
+                    android:text="模式: 自动" />
+
+                <Button
+                    android:id="@+id/btnShizuku"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp"
+                    android:text="请求 Shizuku 授权" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnDeploy"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/btn_primary"
+                android:textColor="#0B1513"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:text="生成并一键启动" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnStartFake"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/text"
+                    android:textSize="12sp"
+                    android:text="仅启动假 Play" />
+
+                <Button
+                    android:id="@+id/btnRestore"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/btn_danger"
+                    android:textColor="@color/danger"
+                    android:textSize="12sp"
+                    android:text="恢复官方 Play" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Card 4: Log -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:padding="14dp"
+            android:background="@drawable/card"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="运行日志"
+                    android:textColor="@color/text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnClearLog"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/btn_secondary"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp"
+                    android:text="清空" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLog"
+                android:layout_width="match_parent"
+                android:layout_height="230dp"
+                android:layout_marginTop="10dp"
+                android:background="#10151D"
+                android:padding="10dp"
+                android:scrollbars="vertical"
+                android:textColor="#B9C7D8"
+                android:typeface="monospace"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="10dp"
+            android:text="支持 Root（KernelSU/Magisk）与 Shizuku（ADB）两种模式，默认自动优先 Root。\nRoot 模式会备份官方 Play 及其账号数据；Shizuku 模式只备份 APK，恢复后 Play 需重新登录。\n游戏 APK 必须保持官方原签名，改包重签会触发 PairIP native 校验。"
+            android:textColor="@color/muted"
+            android:textSize="11sp"
+            android:lineSpacingExtra="3dp" />
+    </LinearLayout>
+</ScrollView>
